@@ -1,3 +1,5 @@
+"""Cross-validation splitters that keep each animal within a single fold."""
+
 from __future__ import annotations
 import pandas as pd
 from sklearn.model_selection import GroupKFold, LeaveOneGroupOut
