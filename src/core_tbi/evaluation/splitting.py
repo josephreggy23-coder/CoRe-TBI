@@ -6,6 +6,7 @@ from sklearn.model_selection import GroupKFold, LeaveOneGroupOut
 
 
 def grouped_splits(frame: pd.DataFrame, n_splits: int = 5, group_by: str = "animal_id"):
+    """Yield grouped K-fold (train, test) row indices, capping folds at the group count."""
     if group_by not in frame:
         raise ValueError(f"Grouping column {group_by!r} is missing.")
     groups = frame[group_by].to_numpy()
@@ -17,5 +18,6 @@ def grouped_splits(frame: pd.DataFrame, n_splits: int = 5, group_by: str = "anim
 
 
 def leave_one_animal_out(frame: pd.DataFrame, group_by: str = "animal_id"):
+    """Yield (train, test) row indices, holding out one group at a time."""
     groups = frame[group_by].to_numpy()
     yield from LeaveOneGroupOut().split(frame, groups=groups)
