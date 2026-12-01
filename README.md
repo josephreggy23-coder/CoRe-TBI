@@ -1,3 +1,6 @@
+<!-- umbrella-banner -->
+<p align="center"><img src=".github/banner.png" alt="CoRe-TBI: predict track" width="100%"></p>
+
 # CoRe-TBI
 
 **Counterfactual Recovery Modeling after Traumatic Brain Injury**
